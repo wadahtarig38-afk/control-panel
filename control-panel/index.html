@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ultrasound Control Panel - Standalone</title>
+<link rel="stylesheet" href="css/panel.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<header class="topbar">
+  <h1>Ultrasound Control Panel<span class="cp-badge">STANDALONE</span></h1>
+  <a class="cp-link" href="../index.html" id="labLink">Open the Virtual Lab</a>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <nav class="cp-nav" id="nav" aria-label="Control Panel sections">
+      <button data-view="overview" class="active"><span class="ic">&#9635;</span>Overview</button>
+      <button data-view="console"><span class="ic">&#9673;</span>3D Console</button>
+      <button data-view="reference"><span class="ic">&#9776;</span>Controls Reference</button>
+      <button data-view="info"><span class="ic">&#8505;</span>Information</button>
+    </nav>
+    <p class="cp-side-note">Independent copy of the Virtual Lab "Control Panel (Console)". Nothing here changes the Virtual Lab.</p>
+  </aside>
+
+  <main class="main">
+    <section class="panel" id="v-overview">
+      <h2>Overview</h2>
+      <p class="cp-sub">Explore the ultrasound control panel in 3D, study every control, and track what you have reviewed.</p>
+      <div class="cp-stats">
+        <div class="cp-stat"><b id="stControls">0</b><span>Controls documented</span></div>
+        <div class="cp-stat"><b id="stCats">0</b><span>Categories</span></div>
+        <div class="cp-stat"><b id="stDone">0</b><span>Reviewed by you</span></div>
+      </div>
+      <div class="cp-bar" aria-hidden="true"><i id="stBar"></i></div>
+      <div class="cp-cards">
+        <button class="cp-card" data-go="console"><strong>3D Console</strong><span>Rotate the console and press any key, knob, slider or the trackball.</span></button>
+        <button class="cp-card" data-go="reference"><strong>Controls Reference</strong><span>Search and filter all controls, then tick the ones you have reviewed.</span></button>
+        <button class="cp-card" data-go="info"><strong>Information</strong><span>Definition, function, principle, components, relations and common faults.</span></button>
+      </div>
+    </section>
+
+    <div id="v-console" hidden>
+      <section class="viewer" id="viewer3d">
+        <div class="viewer-label">
+          <strong>Control Panel (Console)</strong>
+          <span id="viewerHint">Loading the 3D control panel&hellip;</span>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel" id="v-reference" hidden>
+      <h2>Controls Reference</h2>
+      <p class="cp-sub">Tick the box when you have reviewed a control. Progress is saved in this browser only.</p>
+      <div class="cp-tools">
+        <input type="search" id="refSearch" placeholder="Search controls" aria-label="Search controls">
+        <button class="btn" id="refReset" type="button">Reset progress</button>
+      </div>
+      <div class="chips" id="refChips" style="margin-bottom:12px"></div>
+      <div class="cp-list" id="refList"></div>
+    </section>
+
+    <section class="panel" id="v-info" hidden>
+      <h2>Control Panel / Console</h2>
+      <p class="cp-sub">Educational information</p>
+      <div class="info-tabs" id="infoTabs" role="tablist"></div>
+      <div class="info-body" id="infoBody"></div>
+    </section>
+  </main>
+</div>
+
+<script type="module" src="js/panel.js"></script>
+</body>
+</html>
